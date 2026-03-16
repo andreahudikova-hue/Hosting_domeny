@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "src-1",
+    "klient": "Asociace direct marketingu, e-commerce a zásilkového obchodu, z.s.",
+    "web": "admez.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "https://app.caflou.cz/shopup/invoices/1329056",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "https://app.caflou.cz/shopup/invoices/1329056",
+        "odeslanoDatum": "2026-02-27",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-2",
+    "klient": "Radek Vojtek",
+    "web": "akvojtek.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-3",
+    "klient": "",
+    "web": "auto-zastavarna.eu",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-4",
+    "klient": "",
+    "web": "autozastavarna-praha.net",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-5",
+    "klient": "ShopUp s.r.o.",
+    "web": "cdn.shopup.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "PM: ShopUp | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-6",
+    "klient": "CYKLO ADAM s.r.o.",
+    "web": "cykloadam.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp e-shop CMS | PM: Andrea Hudíková | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-7",
+    "klient": "CYKLO ADAM s.r.o.",
+    "web": "cykloadam.s10.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp e-shop CMS | PM: Andrea Hudíková | Stav: Nezahájeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-8",
+    "klient": "",
+    "web": "czech2space.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-9",
+    "klient": "",
+    "web": "czidivadlo.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: MPO CMS | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-10",
+    "klient": "ShopUp s.r.o.",
+    "web": "davidhradil.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-11",
+    "klient": "",
+    "web": "dozastavy.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: MPO CMS | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-12",
+    "klient": "Radek Hensley",
+    "web": "focenideti.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: MPO CMS | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 1437,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-13",
+    "klient": "Radek Hensley",
+    "web": "focenimiminek.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: MPO CMS | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 1437,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-14",
+    "klient": "",
+    "web": "frydek.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-15",
+    "klient": "",
+    "web": "hookahgang.s10.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-16",
+    "klient": "",
+    "web": "humancapital.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Andrea Hudíková | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-17",
+    "klient": "",
+    "web": "kd.s10.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "PM: Marek Pačes | Stav: Ke kontrole",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-18",
+    "klient": "",
+    "web": "kryptonit-kratom.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-19",
+    "klient": "",
+    "web": "le-fler.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-20",
+    "klient": "",
+    "web": "prestonet.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-21",
+    "klient": "ShopUp s.r.o.",
+    "web": "shopup.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: ShopUp | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-22",
+    "klient": "",
+    "web": "slivovice.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "PM: David Hradil | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-23",
+    "klient": "",
+    "web": "unicornsecurity.cz",
+    "kontakt": "",
+    "aktivni": false,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-24",
+    "klient": "",
+    "web": "vykup-hodinek.eu",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-25",
+    "klient": "",
+    "web": "vyletna.info",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: Andrea Hudíková | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-26",
+    "klient": "",
+    "web": "vyletna.s10.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: ShopUp Nette CMS | PM: Andrea Hudíková | Stav: Nezahájeno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-27",
+    "klient": "ShopUp s.r.o.",
+    "web": "wiki.shopup.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WikiJS | PM: ShopUp | Stav: Blokováno",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-28",
+    "klient": "",
+    "web": "zastavahodinek.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-29",
+    "klient": "",
+    "web": "zastavarna-aut.eu",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-30",
+    "klient": "",
+    "web": "zastavarna.online",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Technologie: WP | PM: Marek Pačes | Stav: Dokončeno",
+    "hosting": {
+      "spravujeme": true,
+      "poskytovatel": "ShopUp infrastruktura",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": false,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  },
+  {
+    "id": "src-31",
+    "klient": "",
+    "web": "admaz.cz",
+    "kontakt": "",
+    "aktivni": true,
+    "poznamka": "Doplněno z doménového CSV",
+    "hosting": {
+      "spravujeme": false,
+      "poskytovatel": "",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "",
+        "odeslanoDatum": null,
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    },
+    "domena": {
+      "spravujeme": true,
+      "poskytovatel": "Subreg.cz",
+      "prijata": {
+        "cena": 0,
+        "perioda": "ročně",
+        "datumSplatnosti": "NaT",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      },
+      "vydana": {
+        "cena": 0,
+        "perioda": "ročně",
+        "fakturujeme": true,
+        "sablona": "https://app.caflou.cz/shopup/invoices/1329057",
+        "odeslanoDatum": "2026-02-27",
+        "zaplaceno": false,
+        "zaplacenoKdy": null
+      }
+    }
+  }
+]
