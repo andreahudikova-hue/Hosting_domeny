@@ -307,6 +307,26 @@ def merge_service_preserve_manual(existing_svc, source_svc):
     return merged
 
 
+def normalize_service(service):
+    base = mk_service()
+    merged = copy.deepcopy(base)
+    if isinstance(service, dict):
+        merged["spravujeme"] = bool(service.get("spravujeme", False))
+        merged["poskytovatel"] = str(service.get("poskytovatel", "") or "").strip()
+        if isinstance(service.get("prijata"), dict):
+            merged["prijata"].update(service["prijata"])
+        if isinstance(service.get("vydana"), dict):
+            merged["vydana"].update(service["vydana"])
+    return merged
+
+
+def normalize_record(record):
+    normalized = copy.deepcopy(record)
+    normalized["hosting"] = normalize_service(record.get("hosting", {}))
+    normalized["domena"] = normalize_service(record.get("domena", {}))
+    return normalized
+
+
 def merge_records_preserve_manual(existing_records, source_records):
     existing_by_web = {normalize_domain(r.get("web")): r for r in existing_records if normalize_domain(r.get("web"))}
     merged = []
@@ -348,10 +368,11 @@ def merge_records_preserve_manual(existing_records, source_records):
 def load_records():
     if DATA_FILE.exists():
         try:
-            return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+            data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+            return [normalize_record(record) for record in data]
         except (json.JSONDecodeError, OSError):
             return default_data()
-    return default_data()
+    return [normalize_record(record) for record in default_data()]
 
 
 def save_records(records):
@@ -508,6 +529,7 @@ def render_dashboard(records, alerts):
                 "web": r["web"],
                 "aktivni": r["aktivni"],
                 "hosting_spravujeme": r["hosting"]["spravujeme"],
+                "hosting_poskytovatel": r["hosting"]["poskytovatel"],
                 "hosting_prijata_cena": int(r["hosting"]["prijata"]["cena"]),
                 "hosting_prijata_perioda": r["hosting"]["prijata"]["perioda"],
                 "hosting_prijata_splatnost": to_iso_date(r["hosting"]["prijata"]["datumSplatnosti"]),
@@ -518,6 +540,7 @@ def render_dashboard(records, alerts):
                 "hosting_vydana_odeslano": bool(r["hosting"]["vydana"]["odeslanoDatum"]),
                 "hosting_vydana_zaplaceno": r["hosting"]["vydana"]["zaplaceno"],
                 "domena_spravujeme": r["domena"]["spravujeme"],
+                "domena_poskytovatel": r["domena"]["poskytovatel"],
                 "domena_prijata_cena": int(r["domena"]["prijata"]["cena"]),
                 "domena_prijata_perioda": r["domena"]["prijata"]["perioda"],
                 "domena_prijata_splatnost": to_iso_date(r["domena"]["prijata"]["datumSplatnosti"]),
@@ -569,6 +592,7 @@ def render_dashboard(records, alerts):
             r["aktivni"] = bool(row.get("aktivni", False))
 
             r["hosting"]["spravujeme"] = bool(row.get("hosting_spravujeme", False))
+            r["hosting"]["poskytovatel"] = str(row.get("hosting_poskytovatel", "") or "").strip()
             r["hosting"]["prijata"]["cena"] = int(row.get("hosting_prijata_cena", 0) or 0)
             r["hosting"]["prijata"]["perioda"] = str(row.get("hosting_prijata_perioda", "ročně") or "ročně")
             r["hosting"]["prijata"]["datumSplatnosti"] = to_iso_date(row.get("hosting_prijata_splatnost"))
@@ -587,6 +611,7 @@ def render_dashboard(records, alerts):
             r["hosting"]["vydana"]["zaplaceno"] = h_paid
 
             r["domena"]["spravujeme"] = bool(row.get("domena_spravujeme", False))
+            r["domena"]["poskytovatel"] = str(row.get("domena_poskytovatel", "") or "").strip()
             r["domena"]["prijata"]["cena"] = int(row.get("domena_prijata_cena", 0) or 0)
             r["domena"]["prijata"]["perioda"] = str(row.get("domena_prijata_perioda", "ročně") or "ročně")
             r["domena"]["prijata"]["datumSplatnosti"] = to_iso_date(row.get("domena_prijata_splatnost"))
@@ -635,10 +660,12 @@ def render_database(records):
                 "Klient": r["klient"],
                 "Aktivní": "Ano" if r["aktivni"] else "Ne",
                 "Hosting": "Ano" if r["hosting"]["spravujeme"] else "Ne",
+                "Hosting poskytovatel": r["hosting"]["poskytovatel"] or "-",
                 "Hosting přijatá": "✓" if r["hosting"]["prijata"]["zaplaceno"] else "✗",
                 "Hosting odeslána": "✓" if r["hosting"]["vydana"]["odeslanoDatum"] else "✗",
                 "Hosting uhrazena": "✓" if r["hosting"]["vydana"]["zaplaceno"] else "✗",
                 "Doména": "Ano" if r["domena"]["spravujeme"] else "Ne",
+                "Doména poskytovatel": r["domena"]["poskytovatel"] or "-",
                 "Doména přijatá": "✓" if r["domena"]["prijata"]["zaplaceno"] else "✗",
                 "Doména odeslána": "✓" if r["domena"]["vydana"]["odeslanoDatum"] else "✗",
                 "Doména uhrazena": "✓" if r["domena"]["vydana"]["zaplaceno"] else "✗",
