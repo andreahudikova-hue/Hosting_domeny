@@ -250,20 +250,20 @@
       "spravujeme": true,
       "poskytovatel": "ShopUp infrastruktura",
       "prijata": {
-        "cena": 0,
-        "perioda": "ročně",
-        "datumSplatnosti": "NaT",
-        "zaplaceno": false,
-        "zaplacenoKdy": null
+        "cena": 605,
+        "perioda": "měsíčně",
+        "datumSplatnosti": "2026-02-28T00:00:00",
+        "zaplaceno": true,
+        "zaplacenoKdy": "2026-02-27"
       },
       "vydana": {
         "cena": 0,
-        "perioda": "ročně",
+        "perioda": "měsíčně",
         "fakturujeme": true,
         "sablona": "",
         "odeslanoDatum": null,
-        "zaplaceno": false,
-        "zaplacenoKdy": null
+        "zaplaceno": true,
+        "zaplacenoKdy": "2026-02-27"
       }
     },
     "domena": {
@@ -721,7 +721,7 @@
   },
   {
     "id": "src-16",
-    "klient": "",
+    "klient": "Human capital s.r.o.",
     "web": "humancapital.cz",
     "kontakt": "",
     "aktivni": true,
@@ -738,7 +738,7 @@
       },
       "vydana": {
         "cena": 0,
-        "perioda": "ročně",
+        "perioda": "měsíčně",
         "fakturujeme": true,
         "sablona": "",
         "odeslanoDatum": null,
