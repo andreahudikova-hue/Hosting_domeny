@@ -15,6 +15,11 @@ def mk_service():
     return {
         "spravujeme": False,
         "poskytovatel": "",
+        "historiePlateb": [],
+        "kontaktSpravy": "",
+        "pristupyPoznamka": "",
+        "expiraceDatum": "",
+        "sslExpiraceDatum": "",
         "prijata": {
             "cena": 0,
             "perioda": "ročně",
@@ -39,13 +44,22 @@ def default_data():
         {
             "id": "1",
             "klient": "Demo klient s.r.o.",
+            "kategorie": "klientská",
             "web": "demo-klient.cz",
             "kontakt": "info@demo-klient.cz",
+            "spravce": "",
+            "stitky": ["dlouhodoby"],
+            "auditLog": [],
             "aktivni": True,
             "poznamka": "Dlouhodobý klient",
             "hosting": {
                 "spravujeme": True,
                 "poskytovatel": "Wedos",
+                "historiePlateb": [],
+                "kontaktSpravy": "",
+                "pristupyPoznamka": "",
+                "expiraceDatum": "2026-06-15",
+                "sslExpiraceDatum": "2026-05-30",
                 "prijata": {
                     "cena": 900,
                     "perioda": "ročně",
@@ -66,6 +80,11 @@ def default_data():
             "domena": {
                 "spravujeme": True,
                 "poskytovatel": "Subreg.cz",
+                "historiePlateb": [],
+                "kontaktSpravy": "",
+                "pristupyPoznamka": "",
+                "expiraceDatum": "2026-03-20",
+                "sslExpiraceDatum": "",
                 "prijata": {
                     "cena": 220,
                     "perioda": "ročně",
@@ -87,13 +106,22 @@ def default_data():
         {
             "id": "2",
             "klient": "Nový web Praha",
+            "kategorie": "klientská",
             "web": "novyweb-praha.cz",
             "kontakt": "novyweb@example.cz",
+            "spravce": "",
+            "stitky": [],
+            "auditLog": [],
             "aktivni": True,
             "poznamka": "",
             "hosting": {
                 "spravujeme": False,
                 "poskytovatel": "",
+                "historiePlateb": [],
+                "kontaktSpravy": "",
+                "pristupyPoznamka": "",
+                "expiraceDatum": "",
+                "sslExpiraceDatum": "",
                 "prijata": {
                     "cena": 0,
                     "perioda": "ročně",
@@ -114,6 +142,11 @@ def default_data():
             "domena": {
                 "spravujeme": True,
                 "poskytovatel": "Subreg.cz",
+                "historiePlateb": [],
+                "kontaktSpravy": "",
+                "pristupyPoznamka": "",
+                "expiraceDatum": "2026-04-05",
+                "sslExpiraceDatum": "",
                 "prijata": {
                     "cena": 210,
                     "perioda": "ročně",
@@ -242,8 +275,12 @@ def load_records_from_source_csvs():
         record = {
             "id": f"src-{idx + 1}",
             "klient": klient,
+            "kategorie": "klientská",
             "web": domain,
             "kontakt": "",
+            "spravce": "",
+            "stitky": [],
+            "auditLog": [],
             "aktivni": hosting_active or domena_active,
             "poznamka": " | ".join([p for p in note_parts if p]),
             "hosting": hosting,
@@ -259,8 +296,12 @@ def load_records_from_source_csvs():
         only_domain = {
             "id": f"src-{next_id}",
             "klient": meta.get("firma") or "",
+            "kategorie": "klientská",
             "web": domain,
             "kontakt": "",
+            "spravce": "",
+            "stitky": [],
+            "auditLog": [],
             "aktivni": True,
             "poznamka": "Doplněno z doménového CSV",
             "hosting": mk_service(),
@@ -313,15 +354,46 @@ def normalize_service(service):
     if isinstance(service, dict):
         merged["spravujeme"] = bool(service.get("spravujeme", False))
         merged["poskytovatel"] = str(service.get("poskytovatel", "") or "").strip()
+        if isinstance(service.get("historiePlateb"), list):
+            merged["historiePlateb"] = copy.deepcopy(service["historiePlateb"])
+        merged["kontaktSpravy"] = str(service.get("kontaktSpravy", "") or "").strip()
+        merged["pristupyPoznamka"] = str(service.get("pristupyPoznamka", "") or "").strip()
+        merged["expiraceDatum"] = to_iso_date(service.get("expiraceDatum"))
+        merged["sslExpiraceDatum"] = to_iso_date(service.get("sslExpiraceDatum"))
         if isinstance(service.get("prijata"), dict):
             merged["prijata"].update(service["prijata"])
         if isinstance(service.get("vydana"), dict):
             merged["vydana"].update(service["vydana"])
+    for side in ("prijata", "vydana"):
+        if merged[side].get("zaplaceno") and merged[side].get("zaplacenoKdy"):
+            history_exists = any(
+                entry.get("smer") == side and entry.get("datum") == merged[side]["zaplacenoKdy"]
+                for entry in merged["historiePlateb"]
+            )
+            if not history_exists:
+                merged["historiePlateb"].append(
+                    {
+                        "smer": side,
+                        "datum": merged[side]["zaplacenoKdy"],
+                        "castka": int(merged[side].get("cena", 0) or 0),
+                        "poznamka": "Doplněno z existujícího stavu",
+                    }
+                )
     return merged
 
 
 def normalize_record(record):
     normalized = copy.deepcopy(record)
+    normalized["kategorie"] = str(record.get("kategorie", "klientská") or "klientská").strip().lower()
+    if normalized["kategorie"] not in {"klientská", "interní"}:
+        normalized["kategorie"] = "klientská"
+    normalized["spravce"] = str(record.get("spravce", "") or "").strip()
+    tags = record.get("stitky", [])
+    if isinstance(tags, str):
+        tags = [tag.strip() for tag in tags.split(",") if tag.strip()]
+    normalized["stitky"] = [str(tag).strip() for tag in tags if str(tag).strip()]
+    audit = record.get("auditLog", [])
+    normalized["auditLog"] = copy.deepcopy(audit) if isinstance(audit, list) else []
     normalized["hosting"] = normalize_service(record.get("hosting", {}))
     normalized["domena"] = normalize_service(record.get("domena", {}))
     return normalized
@@ -344,6 +416,8 @@ def merge_records_preserve_manual(existing_records, source_records):
         # Klient doplnit ze zdroje jen pokud byl prázdný.
         if not (rec.get("klient") or "").strip():
             rec["klient"] = src.get("klient", "")
+        if not (rec.get("spravce") or "").strip():
+            rec["spravce"] = src.get("spravce", "")
         # Poznámku doplnit jen pokud prázdná.
         if not (rec.get("poznamka") or "").strip():
             rec["poznamka"] = src.get("poznamka", "")
@@ -371,7 +445,7 @@ def load_records():
             data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
             return [normalize_record(record) for record in data]
         except (json.JSONDecodeError, OSError):
-            return default_data()
+            return [normalize_record(record) for record in default_data()]
     return [normalize_record(record) for record in default_data()]
 
 
@@ -426,23 +500,243 @@ def urgency_label(days):
     return f"{days}d"
 
 
+def add_period(base_date, period):
+    d = parse_date(base_date)
+    if not d:
+        return ""
+    if period == "měsíčně":
+        month = d.month + 1
+        year = d.year + (1 if month > 12 else 0)
+        month = 1 if month > 12 else month
+    elif period == "čtvrtletně":
+        month = d.month + 3
+        year = d.year + ((month - 1) // 12)
+        month = ((month - 1) % 12) + 1
+    else:
+        year = d.year + 1
+        month = d.month
+    day = min(d.day, 28)
+    return date(year, month, day).isoformat()
+
+
+def calculate_next_due(service):
+    manual_due = to_iso_date(service["prijata"].get("datumSplatnosti"))
+    if service["prijata"].get("zaplaceno") and service["prijata"].get("zaplacenoKdy"):
+        derived_due = add_period(service["prijata"]["zaplacenoKdy"], service["prijata"].get("perioda", "ročně"))
+        if derived_due and (not manual_due or derived_due > manual_due):
+            return derived_due
+    return manual_due
+
+
+def record_payment(service, side, paid_date=None, note=""):
+    paid_on = to_iso_date(paid_date) or today_str()
+    amount = int(service[side].get("cena", 0) or 0)
+    exists = any(
+        entry.get("smer") == side and entry.get("datum") == paid_on and int(entry.get("castka", 0) or 0) == amount
+        for entry in service["historiePlateb"]
+    )
+    if not exists:
+        service["historiePlateb"].append(
+            {
+                "smer": side,
+                "datum": paid_on,
+                "castka": amount,
+                "poznamka": note,
+            }
+        )
+
+
+def set_paid_status(record, typ, side, is_paid, paid_date=None, note=""):
+    service = record[typ]
+    current_paid = bool(service[side].get("zaplaceno", False))
+    if is_paid and (not current_paid or paid_date):
+        effective_paid_date = to_iso_date(paid_date) or service[side].get("zaplacenoKdy") or today_str()
+        service[side]["zaplacenoKdy"] = effective_paid_date
+        record_payment(service, side, effective_paid_date, note=note)
+    elif not is_paid:
+        service[side]["zaplacenoKdy"] = None
+    service[side]["zaplaceno"] = is_paid
+
+
+def build_payment_history(records):
+    history = []
+    for record in records:
+        for typ in ("hosting", "domena"):
+            service = record[typ]
+            for entry in service.get("historiePlateb", []):
+                history.append(
+                    {
+                        "Datum": fmt(entry.get("datum")),
+                        "DatumSort": entry.get("datum") or "",
+                        "Klient": record.get("klient", ""),
+                        "Web": record.get("web", ""),
+                        "Typ": "Hosting" if typ == "hosting" else "Doména",
+                        "Směr": "Přijatá" if entry.get("smer") == "prijata" else "Vydaná",
+                        "Poskytovatel": service.get("poskytovatel") or "-",
+                        "Částka": int(entry.get("castka", 0) or 0),
+                        "Poznámka": entry.get("poznamka", "") or "-",
+                    }
+                )
+    return sorted(history, key=lambda item: (item["DatumSort"], item["Web"]), reverse=True)
+
+
+def flatten_record_for_audit(record):
+    return {
+        "kategorie": record.get("kategorie", ""),
+        "klient": record.get("klient", ""),
+        "web": record.get("web", ""),
+        "kontakt": record.get("kontakt", ""),
+        "spravce": record.get("spravce", ""),
+        "aktivni": bool(record.get("aktivni", False)),
+        "poznamka": record.get("poznamka", ""),
+        "stitky": ",".join(record.get("stitky", [])),
+        "hosting_poskytovatel": record["hosting"].get("poskytovatel", ""),
+        "hosting_spravujeme": bool(record["hosting"].get("spravujeme", False)),
+        "hosting_perioda": record["hosting"]["prijata"].get("perioda", ""),
+        "hosting_splatnost": to_iso_date(record["hosting"]["prijata"].get("datumSplatnosti")),
+        "hosting_expirace": to_iso_date(record["hosting"].get("expiraceDatum")),
+        "hosting_ssl_expirace": to_iso_date(record["hosting"].get("sslExpiraceDatum")),
+        "hosting_kontakt": record["hosting"].get("kontaktSpravy", ""),
+        "hosting_pristupy": record["hosting"].get("pristupyPoznamka", ""),
+        "domena_poskytovatel": record["domena"].get("poskytovatel", ""),
+        "domena_spravujeme": bool(record["domena"].get("spravujeme", False)),
+        "domena_perioda": record["domena"]["prijata"].get("perioda", ""),
+        "domena_splatnost": to_iso_date(record["domena"]["prijata"].get("datumSplatnosti")),
+        "domena_expirace": to_iso_date(record["domena"].get("expiraceDatum")),
+        "domena_ssl_expirace": to_iso_date(record["domena"].get("sslExpiraceDatum")),
+        "domena_kontakt": record["domena"].get("kontaktSpravy", ""),
+        "domena_pristupy": record["domena"].get("pristupyPoznamka", ""),
+    }
+
+
+def append_audit_changes(record, before, after, actor="aplikace"):
+    before_map = flatten_record_for_audit(before)
+    after_map = flatten_record_for_audit(after)
+    for field, old_value in before_map.items():
+        new_value = after_map[field]
+        if old_value == new_value:
+            continue
+        record["auditLog"].append(
+            {
+                "cas": datetime.now().isoformat(timespec="seconds"),
+                "pole": field,
+                "puvodni": str(old_value),
+                "nova": str(new_value),
+                "uzivatel": actor,
+            }
+        )
+
+
+def build_audit_rows(records):
+    rows = []
+    for record in records:
+        for entry in record.get("auditLog", []):
+            rows.append(
+                {
+                    "Čas": entry.get("cas", ""),
+                    "Klient": record.get("klient", ""),
+                    "Web": record.get("web", ""),
+                    "Pole": entry.get("pole", ""),
+                    "Původní hodnota": entry.get("puvodni", ""),
+                    "Nová hodnota": entry.get("nova", ""),
+                    "Uživatel": entry.get("uzivatel", "aplikace"),
+                }
+            )
+    return sorted(rows, key=lambda item: item["Čas"], reverse=True)
+
+
+def build_expiry_alerts(records):
+    alerts = []
+    for record in records:
+        for typ in ("hosting", "domena"):
+            service = record[typ]
+            expiry_fields = [("Expirace služby", service.get("expiraceDatum"))]
+            if typ == "hosting":
+                expiry_fields.append(("SSL expirace", service.get("sslExpiraceDatum")))
+            for label, raw_date in expiry_fields:
+                iso_date = to_iso_date(raw_date)
+                if not iso_date:
+                    continue
+                days = days_until(iso_date)
+                alerts.append(
+                    {
+                        "Web": record.get("web", ""),
+                        "Klient": record.get("klient", ""),
+                        "Kategorie": record.get("kategorie", ""),
+                        "Typ": "Hosting" if typ == "hosting" else "Doména",
+                        "Událost": label,
+                        "Datum": fmt(iso_date),
+                        "DatumSort": iso_date,
+                        "Do termínu": urgency_label(days),
+                        "Priorita": days if days is not None else 9999,
+                    }
+                )
+    return sorted(alerts, key=lambda item: (item["Priorita"], item["DatumSort"], item["Web"]))
+
+
+def count_soon_expiry_alerts(expiry_alerts, days_limit=30):
+    return sum(1 for item in expiry_alerts if item["Priorita"] <= days_limit)
+
+
+def create_empty_record():
+    return normalize_record(
+        {
+            "id": str(int(datetime.now().timestamp())),
+            "klient": "",
+            "kategorie": "klientská",
+            "web": "",
+            "kontakt": "",
+            "spravce": "",
+            "stitky": [],
+            "auditLog": [],
+            "aktivni": True,
+            "poznamka": "",
+            "hosting": mk_service(),
+            "domena": mk_service(),
+        }
+    )
+
+
+def save_new_record(records, record):
+    web = normalize_domain(record.get("web"))
+    if not web:
+        return False, "Pole Web / doména je povinné."
+    if any(normalize_domain(existing.get("web")) == web for existing in records):
+        return False, f"Záznam pro `{web}` už v databázi existuje."
+    record["web"] = web
+    record["auditLog"].append(
+        {
+            "cas": datetime.now().isoformat(timespec="seconds"),
+            "pole": "record",
+            "puvodni": "",
+            "nova": "vytvořen",
+            "uzivatel": "formular",
+        }
+    )
+    records.append(record)
+    save_records(records)
+    return True, f"Nový záznam `{web}` byl uložen."
+
+
 def build_upcoming(records):
     out = []
     for r in records:
         for typ in ("hosting", "domena"):
             svc = r[typ]
-            if not svc["spravujeme"] or not svc["prijata"]["datumSplatnosti"]:
+            next_due = calculate_next_due(svc)
+            if not svc["spravujeme"] or not next_due:
                 continue
             out.append(
                 {
                     "id": r["id"],
                     "web": r["web"],
                     "klient": r["klient"],
+                    "kategorie": r.get("kategorie", "klientská"),
                     "typ": "Hosting" if typ == "hosting" else "Doména",
                     "typ_key": typ,
                     "smer": "přijatá",
-                    "datum": svc["prijata"]["datumSplatnosti"],
-                    "days": days_until(svc["prijata"]["datumSplatnosti"]),
+                    "datum": next_due,
+                    "days": days_until(next_due),
                     "zaplaceno": svc["prijata"]["zaplaceno"],
                     "odeslano": False,
                     "popis": f"Zaplatit {svc['poskytovatel'] or 'poskytovateli'}",
@@ -454,11 +748,12 @@ def build_upcoming(records):
                         "id": r["id"],
                         "web": r["web"],
                         "klient": r["klient"],
+                        "kategorie": r.get("kategorie", "klientská"),
                         "typ": "Hosting" if typ == "hosting" else "Doména",
                         "typ_key": typ,
                         "smer": "vydaná",
-                        "datum": svc["prijata"]["datumSplatnosti"],
-                        "days": days_until(svc["prijata"]["datumSplatnosti"]),
+                        "datum": next_due,
+                        "days": days_until(next_due),
                         "zaplaceno": svc["vydana"]["zaplaceno"],
                         "odeslano": bool(svc["vydana"]["odeslanoDatum"]),
                         "popis": "Fakturovat klientovi",
@@ -472,8 +767,7 @@ def toggle_paid(records, rec_id, typ, side):
     for r in records:
         if r["id"] == rec_id:
             cur = r[typ][side]["zaplaceno"]
-            r[typ][side]["zaplaceno"] = not cur
-            r[typ][side]["zaplacenoKdy"] = today_str() if not cur else None
+            set_paid_status(r, typ, side, not cur)
             break
 
 
@@ -485,7 +779,7 @@ def toggle_sent(records, rec_id, typ):
             break
 
 
-def render_dashboard(records, alerts):
+def render_dashboard(records, alerts, expiry_alerts):
     total_prijata = sum(
         (r["hosting"]["prijata"]["cena"] if r["hosting"]["spravujeme"] else 0)
         + (r["domena"]["prijata"]["cena"] if r["domena"]["spravujeme"] else 0)
@@ -502,7 +796,7 @@ def render_dashboard(records, alerts):
     c1.metric("Aktivní weby", sum(1 for r in records if r["aktivni"]))
     c2.metric("Hostingy", sum(1 for r in records if r["hosting"]["spravujeme"]))
     c3.metric("Domény", sum(1 for r in records if r["domena"]["spravujeme"]))
-    c4.metric("Akce do 30 dní", len(alerts))
+    c4.metric("Akce do 30 dní", len(alerts) + count_soon_expiry_alerts(expiry_alerts))
 
     p1, p2 = st.columns(2)
     p1.metric("Faktury přijaté / rok", f"{total_prijata:,.0f} Kč")
@@ -518,6 +812,35 @@ def render_dashboard(records, alerts):
                 tags.append("NEZAPLACENO")
             st.write(f"- **{e['web']}** ({e['klient']}) | " + " | ".join(tags))
 
+    with st.expander("Přidat nový web / doménu", expanded=False):
+        with st.form("quick_add_record_form"):
+            c1, c2 = st.columns(2)
+            klient = c1.text_input("Klient")
+            web = c2.text_input("Web / doména")
+            c3, c4 = st.columns(2)
+            kategorie = c3.selectbox("Kategorie", options=["klientská", "interní"])
+            kontakt = c4.text_input("Kontakt")
+            c5, c6 = st.columns(2)
+            hosting_on = c5.checkbox("Spravujeme hosting", value=True)
+            domena_on = c6.checkbox("Spravujeme doménu", value=True)
+            submitted = st.form_submit_button("Vytvořit záznam", type="primary")
+
+        if submitted:
+            new_record = create_empty_record()
+            new_record["klient"] = klient.strip()
+            new_record["web"] = web.strip()
+            new_record["kategorie"] = kategorie
+            new_record["kontakt"] = kontakt.strip()
+            new_record["hosting"]["spravujeme"] = hosting_on
+            new_record["hosting"]["vydana"]["fakturujeme"] = hosting_on
+            new_record["domena"]["spravujeme"] = domena_on
+            new_record["domena"]["vydana"]["fakturujeme"] = domena_on
+            success, message = save_new_record(records, new_record)
+            if success:
+                st.success(message)
+                st.rerun()
+            st.error(message)
+
     st.divider()
     st.markdown("#### Rychlá editace dat (přímo v Dashboardu)")
     edit_rows = []
@@ -525,14 +848,20 @@ def render_dashboard(records, alerts):
         edit_rows.append(
             {
                 "id": r["id"],
+                "kategorie": r.get("kategorie", "klientská"),
                 "klient": r["klient"],
                 "web": r["web"],
+                "spravce": r.get("spravce", ""),
+                "stitky": ", ".join(r.get("stitky", [])),
                 "aktivni": r["aktivni"],
                 "hosting_spravujeme": r["hosting"]["spravujeme"],
                 "hosting_poskytovatel": r["hosting"]["poskytovatel"],
+                "hosting_expirace": to_iso_date(r["hosting"].get("expiraceDatum")),
+                "hosting_ssl_expirace": to_iso_date(r["hosting"].get("sslExpiraceDatum")),
                 "hosting_prijata_cena": int(r["hosting"]["prijata"]["cena"]),
                 "hosting_prijata_perioda": r["hosting"]["prijata"]["perioda"],
                 "hosting_prijata_splatnost": to_iso_date(r["hosting"]["prijata"]["datumSplatnosti"]),
+                "hosting_pristi_splatnost": calculate_next_due(r["hosting"]),
                 "hosting_prijata_zaplaceno": r["hosting"]["prijata"]["zaplaceno"],
                 "hosting_vydana_cena": int(r["hosting"]["vydana"]["cena"]),
                 "hosting_vydana_perioda": r["hosting"]["vydana"]["perioda"],
@@ -541,9 +870,11 @@ def render_dashboard(records, alerts):
                 "hosting_vydana_zaplaceno": r["hosting"]["vydana"]["zaplaceno"],
                 "domena_spravujeme": r["domena"]["spravujeme"],
                 "domena_poskytovatel": r["domena"]["poskytovatel"],
+                "domena_expirace": to_iso_date(r["domena"].get("expiraceDatum")),
                 "domena_prijata_cena": int(r["domena"]["prijata"]["cena"]),
                 "domena_prijata_perioda": r["domena"]["prijata"]["perioda"],
                 "domena_prijata_splatnost": to_iso_date(r["domena"]["prijata"]["datumSplatnosti"]),
+                "domena_pristi_splatnost": calculate_next_due(r["domena"]),
                 "domena_prijata_zaplaceno": r["domena"]["prijata"]["zaplaceno"],
                 "domena_vydana_cena": int(r["domena"]["vydana"]["cena"]),
                 "domena_vydana_perioda": r["domena"]["vydana"]["perioda"],
@@ -554,7 +885,15 @@ def render_dashboard(records, alerts):
         )
 
     edit_df = pd.DataFrame(edit_rows)
-    for col in ("hosting_prijata_splatnost", "domena_prijata_splatnost"):
+    for col in (
+        "hosting_prijata_splatnost",
+        "domena_prijata_splatnost",
+        "hosting_expirace",
+        "hosting_ssl_expirace",
+        "domena_expirace",
+        "hosting_pristi_splatnost",
+        "domena_pristi_splatnost",
+    ):
         edit_df[col] = pd.to_datetime(edit_df[col], errors="coerce").dt.date
 
     edited_df = st.data_editor(
@@ -562,10 +901,16 @@ def render_dashboard(records, alerts):
         key="dashboard_data_editor",
         use_container_width=True,
         hide_index=True,
-        disabled=["id"],
+        disabled=["id", "hosting_pristi_splatnost", "domena_pristi_splatnost"],
         column_config={
+            "kategorie": st.column_config.SelectboxColumn("kategorie", options=["klientská", "interní"]),
             "hosting_prijata_splatnost": st.column_config.DateColumn("hosting_prijata_splatnost", format="YYYY-MM-DD"),
+            "hosting_expirace": st.column_config.DateColumn("hosting_expirace", format="YYYY-MM-DD"),
+            "hosting_ssl_expirace": st.column_config.DateColumn("hosting_ssl_expirace", format="YYYY-MM-DD"),
+            "hosting_pristi_splatnost": st.column_config.DateColumn("hosting_pristi_splatnost", format="YYYY-MM-DD"),
             "domena_prijata_splatnost": st.column_config.DateColumn("domena_prijata_splatnost", format="YYYY-MM-DD"),
+            "domena_expirace": st.column_config.DateColumn("domena_expirace", format="YYYY-MM-DD"),
+            "domena_pristi_splatnost": st.column_config.DateColumn("domena_pristi_splatnost", format="YYYY-MM-DD"),
             "hosting_prijata_perioda": st.column_config.SelectboxColumn(
                 "hosting_prijata_perioda", options=["měsíčně", "čtvrtletně", "ročně"]
             ),
@@ -587,47 +932,47 @@ def render_dashboard(records, alerts):
             row = row_map.get(str(r["id"]))
             if not row:
                 continue
+            before = copy.deepcopy(r)
+            r["kategorie"] = str(row.get("kategorie", "klientská") or "klientská").strip().lower()
             r["klient"] = str(row.get("klient", "") or "").strip()
             r["web"] = str(row.get("web", "") or "").strip()
+            r["spravce"] = str(row.get("spravce", "") or "").strip()
+            r["stitky"] = [tag.strip() for tag in str(row.get("stitky", "") or "").split(",") if tag.strip()]
             r["aktivni"] = bool(row.get("aktivni", False))
 
             r["hosting"]["spravujeme"] = bool(row.get("hosting_spravujeme", False))
             r["hosting"]["poskytovatel"] = str(row.get("hosting_poskytovatel", "") or "").strip()
+            r["hosting"]["expiraceDatum"] = to_iso_date(row.get("hosting_expirace"))
+            r["hosting"]["sslExpiraceDatum"] = to_iso_date(row.get("hosting_ssl_expirace"))
             r["hosting"]["prijata"]["cena"] = int(row.get("hosting_prijata_cena", 0) or 0)
             r["hosting"]["prijata"]["perioda"] = str(row.get("hosting_prijata_perioda", "ročně") or "ročně")
             r["hosting"]["prijata"]["datumSplatnosti"] = to_iso_date(row.get("hosting_prijata_splatnost"))
             h_pr_paid = bool(row.get("hosting_prijata_zaplaceno", False))
-            if h_pr_paid != r["hosting"]["prijata"]["zaplaceno"]:
-                r["hosting"]["prijata"]["zaplacenoKdy"] = today_str() if h_pr_paid else None
-            r["hosting"]["prijata"]["zaplaceno"] = h_pr_paid
+            set_paid_status(r, "hosting", "prijata", h_pr_paid)
             r["hosting"]["vydana"]["cena"] = int(row.get("hosting_vydana_cena", 0) or 0)
             r["hosting"]["vydana"]["perioda"] = str(row.get("hosting_vydana_perioda", "ročně") or "ročně")
             r["hosting"]["vydana"]["sablona"] = str(row.get("hosting_vydana_sablona", "") or "").strip()
             h_sent = bool(row.get("hosting_vydana_odeslano", False))
             r["hosting"]["vydana"]["odeslanoDatum"] = today_str() if h_sent else None
             h_paid = bool(row.get("hosting_vydana_zaplaceno", False))
-            if h_paid != r["hosting"]["vydana"]["zaplaceno"]:
-                r["hosting"]["vydana"]["zaplacenoKdy"] = today_str() if h_paid else None
-            r["hosting"]["vydana"]["zaplaceno"] = h_paid
+            set_paid_status(r, "hosting", "vydana", h_paid)
 
             r["domena"]["spravujeme"] = bool(row.get("domena_spravujeme", False))
             r["domena"]["poskytovatel"] = str(row.get("domena_poskytovatel", "") or "").strip()
+            r["domena"]["expiraceDatum"] = to_iso_date(row.get("domena_expirace"))
             r["domena"]["prijata"]["cena"] = int(row.get("domena_prijata_cena", 0) or 0)
             r["domena"]["prijata"]["perioda"] = str(row.get("domena_prijata_perioda", "ročně") or "ročně")
             r["domena"]["prijata"]["datumSplatnosti"] = to_iso_date(row.get("domena_prijata_splatnost"))
             d_pr_paid = bool(row.get("domena_prijata_zaplaceno", False))
-            if d_pr_paid != r["domena"]["prijata"]["zaplaceno"]:
-                r["domena"]["prijata"]["zaplacenoKdy"] = today_str() if d_pr_paid else None
-            r["domena"]["prijata"]["zaplaceno"] = d_pr_paid
+            set_paid_status(r, "domena", "prijata", d_pr_paid)
             r["domena"]["vydana"]["cena"] = int(row.get("domena_vydana_cena", 0) or 0)
             r["domena"]["vydana"]["perioda"] = str(row.get("domena_vydana_perioda", "ročně") or "ročně")
             r["domena"]["vydana"]["sablona"] = str(row.get("domena_vydana_sablona", "") or "").strip()
             d_sent = bool(row.get("domena_vydana_odeslano", False))
             r["domena"]["vydana"]["odeslanoDatum"] = today_str() if d_sent else None
             d_paid = bool(row.get("domena_vydana_zaplaceno", False))
-            if d_paid != r["domena"]["vydana"]["zaplaceno"]:
-                r["domena"]["vydana"]["zaplacenoKdy"] = today_str() if d_paid else None
-            r["domena"]["vydana"]["zaplaceno"] = d_paid
+            set_paid_status(r, "domena", "vydana", d_paid)
+            append_audit_changes(r, before, r, actor="dashboard")
 
         save_records(records)
         st.success("Změny z Dashboardu uloženy.")
@@ -636,9 +981,118 @@ def render_dashboard(records, alerts):
 
 def render_database(records):
     st.subheader("Databáze webů")
+    with st.expander("Nový záznam s kompletními údaji", expanded=False):
+        with st.form("database_add_record_form"):
+            base = create_empty_record()
+            c1, c2 = st.columns(2)
+            base["klient"] = c1.text_input("Klient", base["klient"])
+            base["web"] = c2.text_input("Web / doména", base["web"])
+            c3, c4 = st.columns(2)
+            base["kategorie"] = c3.selectbox("Kategorie", options=["klientská", "interní"])
+            base["kontakt"] = c4.text_input("Kontakt", base["kontakt"])
+            c5, c6, c7 = st.columns(3)
+            base["spravce"] = c5.text_input("Správce", base["spravce"])
+            stitky_text = c6.text_input("Štítky", ", ".join(base["stitky"]))
+            base["aktivni"] = c7.checkbox("Aktivní", value=base["aktivni"])
+            base["stitky"] = [tag.strip() for tag in stitky_text.split(",") if tag.strip()]
+            base["poznamka"] = st.text_input("Poznámka", base["poznamka"])
+
+            for typ in ("hosting", "domena"):
+                st.markdown(f"**{('Hosting' if typ == 'hosting' else 'Doména')}**")
+                svc = base[typ]
+                svc["spravujeme"] = st.checkbox(
+                    f"Spravujeme {typ}",
+                    value=svc["spravujeme"],
+                    key=f"new_{typ}_spravujeme",
+                )
+                svc["vydana"]["fakturujeme"] = st.checkbox(
+                    f"Fakturujeme klientovi ({typ})",
+                    value=svc["vydana"]["fakturujeme"],
+                    key=f"new_{typ}_fakturujeme",
+                )
+                if svc["spravujeme"] or svc["vydana"]["fakturujeme"]:
+                    a1, a2 = st.columns(2)
+                    svc["poskytovatel"] = a1.text_input(
+                        f"Poskytovatel ({typ})",
+                        svc["poskytovatel"],
+                        key=f"new_{typ}_provider",
+                    )
+                    svc["kontaktSpravy"] = a2.text_input(
+                        f"Kontakt správy ({typ})",
+                        svc["kontaktSpravy"],
+                        key=f"new_{typ}_kontakt",
+                    )
+                    b1, b2, b3 = st.columns(3)
+                    svc["prijata"]["cena"] = int(
+                        b1.number_input(
+                            f"Přijatá cena ({typ})",
+                            min_value=0,
+                            value=int(svc["prijata"]["cena"]),
+                            key=f"new_{typ}_prijata_cena",
+                        )
+                    )
+                    svc["vydana"]["cena"] = int(
+                        b2.number_input(
+                            f"Vydaná cena ({typ})",
+                            min_value=0,
+                            value=int(svc["vydana"]["cena"]),
+                            key=f"new_{typ}_vydana_cena",
+                        )
+                    )
+                    svc["prijata"]["perioda"] = b3.selectbox(
+                        f"Perioda ({typ})",
+                        options=["měsíčně", "čtvrtletně", "ročně"],
+                        key=f"new_{typ}_perioda",
+                    )
+                    c1, c2 = st.columns(2)
+                    svc["prijata"]["datumSplatnosti"] = c1.date_input(
+                        f"Splatnost přijaté ({typ})",
+                        value=parse_date(svc["prijata"]["datumSplatnosti"]) or date.today(),
+                        key=f"new_{typ}_splatnost",
+                    ).isoformat()
+                    svc["expiraceDatum"] = c2.date_input(
+                        f"Expirace služby ({typ})",
+                        value=parse_date(svc["expiraceDatum"]) or date.today(),
+                        key=f"new_{typ}_expirace",
+                    ).isoformat()
+                    if typ == "hosting":
+                        svc["sslExpiraceDatum"] = st.date_input(
+                            "SSL expirace (hosting)",
+                            value=parse_date(svc["sslExpiraceDatum"]) or date.today(),
+                            key="new_hosting_ssl_expirace",
+                        ).isoformat()
+                    svc["vydana"]["sablona"] = st.text_input(
+                        f"Šablona / odkaz faktury ({typ})",
+                        svc["vydana"]["sablona"],
+                        key=f"new_{typ}_sablona",
+                    )
+                    svc["pristupyPoznamka"] = st.text_input(
+                        f"Přístupy / poznámka ({typ})",
+                        svc["pristupyPoznamka"],
+                        key=f"new_{typ}_poznamka",
+                    )
+
+            submitted = st.form_submit_button("Uložit nový záznam", type="primary")
+
+        if submitted:
+            success, message = save_new_record(records, base)
+            if success:
+                st.success(message)
+                st.rerun()
+            st.error(message)
+
     query = st.text_input("Hledat web nebo klienta", "")
+    category_filter = st.selectbox("Kategorie", options=["vše", "klientská", "interní"])
     q = query.lower().strip()
-    filtered = [r for r in records if q in r["web"].lower() or q in r["klient"].lower()] if q else records
+    filtered = records
+    if category_filter != "vše":
+        filtered = [r for r in filtered if r.get("kategorie", "klientská") == category_filter]
+    if q:
+        filtered = [
+            r
+            for r in filtered
+            if q in r["web"].lower() or q in r["klient"].lower() or q in ", ".join(r.get("stitky", [])).lower()
+        ]
 
     grouped = {}
     for r in filtered:
@@ -658,14 +1112,21 @@ def render_database(records):
                 "ID": r["id"],
                 "Web": r["web"],
                 "Klient": r["klient"],
+                "Kategorie": r.get("kategorie", "klientská"),
+                "Správce": r.get("spravce", "") or "-",
+                "Štítky": ", ".join(r.get("stitky", [])) or "-",
                 "Aktivní": "Ano" if r["aktivni"] else "Ne",
                 "Hosting": "Ano" if r["hosting"]["spravujeme"] else "Ne",
                 "Hosting poskytovatel": r["hosting"]["poskytovatel"] or "-",
+                "Hosting příští splatnost": fmt(calculate_next_due(r["hosting"])),
+                "Hosting SSL": fmt(r["hosting"].get("sslExpiraceDatum")),
                 "Hosting přijatá": "✓" if r["hosting"]["prijata"]["zaplaceno"] else "✗",
                 "Hosting odeslána": "✓" if r["hosting"]["vydana"]["odeslanoDatum"] else "✗",
                 "Hosting uhrazena": "✓" if r["hosting"]["vydana"]["zaplaceno"] else "✗",
                 "Doména": "Ano" if r["domena"]["spravujeme"] else "Ne",
                 "Doména poskytovatel": r["domena"]["poskytovatel"] or "-",
+                "Doména expirace": fmt(r["domena"].get("expiraceDatum")),
+                "Doména příští splatnost": fmt(calculate_next_due(r["domena"])),
                 "Doména přijatá": "✓" if r["domena"]["prijata"]["zaplaceno"] else "✗",
                 "Doména odeslána": "✓" if r["domena"]["vydana"]["odeslanoDatum"] else "✗",
                 "Doména uhrazena": "✓" if r["domena"]["vydana"]["zaplaceno"] else "✗",
@@ -709,10 +1170,12 @@ def render_faktury(records):
             prijate.append(
                 {
                     "Web": r["web"],
+                    "Kategorie": r.get("kategorie", "klientská"),
                     "Typ": "Hosting" if typ == "hosting" else "Doména",
                     "Poskytovatel": svc["poskytovatel"] or "-",
                     "Cena": svc["prijata"]["cena"],
                     "Splatnost": fmt(svc["prijata"]["datumSplatnosti"]),
+                    "Příští splatnost": fmt(calculate_next_due(svc)),
                     "Stav": "Zaplaceno" if svc["prijata"]["zaplaceno"] else "Nezaplaceno",
                 }
             )
@@ -720,9 +1183,11 @@ def render_faktury(records):
                 vydane.append(
                     {
                         "Web": r["web"],
+                        "Kategorie": r.get("kategorie", "klientská"),
                         "Typ": "Hosting" if typ == "hosting" else "Doména",
                         "Cena": svc["vydana"]["cena"],
                         "Šablona": svc["vydana"]["sablona"] or "-",
+                        "Příští fakturace": fmt(calculate_next_due(svc)),
                         "Odesláno": fmt(svc["vydana"]["odeslanoDatum"]),
                         "Uhrazeno": "Ano" if svc["vydana"]["zaplaceno"] else "Ne",
                     }
@@ -755,6 +1220,7 @@ def render_kalendar(upcoming):
                 "Datum": fmt(e["datum"]),
                 "Web": e["web"],
                 "Klient": e["klient"],
+                "Kategorie": e.get("kategorie", "klientská"),
                 "Typ": e["typ"],
                 "Směr": e["smer"],
                 "Do splatnosti": urgency_label(e["days"]),
@@ -765,7 +1231,7 @@ def render_kalendar(upcoming):
     st.dataframe(pd.DataFrame(data), use_container_width=True, hide_index=True)
 
 
-def render_alerts(upcoming):
+def render_alerts(upcoming, expiry_alerts):
     st.subheader("Upozornění")
 
     buckets = [
@@ -791,6 +1257,57 @@ def render_alerts(upcoming):
                 tags.append("NEZAPLACENO")
             st.write(f"- **{e['web']}** ({e['klient']}) | {e['popis']} | " + " | ".join(tags))
 
+    critical_expiry = [item for item in expiry_alerts if item["Priorita"] <= 60]
+    if critical_expiry:
+        st.markdown("#### EXPIRACE A SSL")
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {
+                        "Web": item["Web"],
+                        "Klient": item["Klient"],
+                        "Kategorie": item["Kategorie"],
+                        "Typ": item["Typ"],
+                        "Událost": item["Událost"],
+                        "Datum": item["Datum"],
+                        "Do termínu": item["Do termínu"],
+                    }
+                    for item in critical_expiry
+                ]
+            ),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+
+def render_payment_history(records):
+    st.subheader("Historie plateb")
+    history = build_payment_history(records)
+    if not history:
+        st.info("Historie plateb je zatím prázdná.")
+        return
+
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Záznamů", len(history))
+    c2.metric("Přijaté", sum(1 for item in history if item["Směr"] == "Přijatá"))
+    c3.metric("Vydané", sum(1 for item in history if item["Směr"] == "Vydaná"))
+
+    history_df = pd.DataFrame(history)
+    st.dataframe(
+        history_df.drop(columns=["DatumSort"]),
+        use_container_width=True,
+        hide_index=True,
+    )
+
+
+def render_audit_log(records):
+    st.subheader("Audit log změn")
+    rows = build_audit_rows(records)
+    if not rows:
+        st.info("Audit log je zatím prázdný.")
+        return
+    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
 
 def render_editor(records):
     st.sidebar.markdown("### Editace záznamu")
@@ -801,8 +1318,12 @@ def render_editor(records):
         base = {
             "id": str(int(datetime.now().timestamp())),
             "klient": "",
+            "kategorie": "klientská",
             "web": "",
             "kontakt": "",
+            "spravce": "",
+            "stitky": [],
+            "auditLog": [],
             "aktivni": True,
             "poznamka": "",
             "hosting": mk_service(),
@@ -819,12 +1340,20 @@ def render_editor(records):
         client_options = ["Nový klient"] + existing_clients
         default_client_choice = base["klient"] if base["klient"] in existing_clients else "Nový klient"
         selected_client = st.selectbox("Klient", options=client_options, index=client_options.index(default_client_choice))
+        base["kategorie"] = st.selectbox(
+            "Kategorie",
+            options=["klientská", "interní"],
+            index=["klientská", "interní"].index(base.get("kategorie", "klientská")),
+        )
         if selected_client == "Nový klient":
             base["klient"] = st.text_input("Název nového klienta", base["klient"])
         else:
             base["klient"] = selected_client
         base["web"] = st.text_input("Web", base["web"])
         base["kontakt"] = st.text_input("Kontakt", base["kontakt"])
+        base["spravce"] = st.text_input("Správce", base.get("spravce", ""))
+        tags_text = st.text_input("Štítky (čárkou)", ", ".join(base.get("stitky", [])))
+        base["stitky"] = [tag.strip() for tag in tags_text.split(",") if tag.strip()]
         base["aktivni"] = st.checkbox("Aktivní", base["aktivni"])
         base["poznamka"] = st.text_input("Poznámka", base["poznamka"])
 
@@ -834,6 +1363,23 @@ def render_editor(records):
             svc["spravujeme"] = st.checkbox(f"Spravujeme {typ}", svc["spravujeme"], key=f"spr_{typ}_{base['id']}")
             if svc["spravujeme"]:
                 svc["poskytovatel"] = st.text_input(f"Poskytovatel ({typ})", svc["poskytovatel"], key=f"pos_{typ}_{base['id']}")
+                svc["kontaktSpravy"] = st.text_input(
+                    f"Kontakt správy ({typ})", svc.get("kontaktSpravy", ""), key=f"ks_{typ}_{base['id']}"
+                )
+                svc["pristupyPoznamka"] = st.text_input(
+                    f"Přístupy / poznámka ({typ})", svc.get("pristupyPoznamka", ""), key=f"pp_{typ}_{base['id']}"
+                )
+                svc["expiraceDatum"] = st.date_input(
+                    f"Expirace služby ({typ})",
+                    value=parse_date(svc.get("expiraceDatum")) or date.today(),
+                    key=f"ex_{typ}_{base['id']}",
+                ).isoformat()
+                if typ == "hosting":
+                    svc["sslExpiraceDatum"] = st.date_input(
+                        f"SSL expirace ({typ})",
+                        value=parse_date(svc.get("sslExpiraceDatum")) or date.today(),
+                        key=f"ssl_{typ}_{base['id']}",
+                    ).isoformat()
                 svc["prijata"]["cena"] = int(st.number_input(f"Přijatá cena ({typ})", min_value=0, value=int(svc["prijata"]["cena"]), key=f"pc_{typ}_{base['id']}"))
                 svc["prijata"]["datumSplatnosti"] = st.date_input(
                     f"Přijatá splatnost ({typ})",
@@ -851,10 +1397,23 @@ def render_editor(records):
         delete_btn = st.form_submit_button("Smazat")
 
     if save_btn:
+        before = copy.deepcopy(records[edit_idx]) if edit_idx is not None else None
         if edit_idx is None:
             records.append(base)
         else:
             records[edit_idx] = base
+        if before is not None:
+            append_audit_changes(records[edit_idx], before, records[edit_idx], actor="editor")
+        else:
+            records[-1]["auditLog"].append(
+                {
+                    "cas": datetime.now().isoformat(timespec="seconds"),
+                    "pole": "record",
+                    "puvodni": "",
+                    "nova": "vytvořen",
+                    "uzivatel": "editor",
+                }
+            )
         save_records(records)
         st.success("Záznam uložen.")
         st.rerun()
@@ -895,12 +1454,15 @@ def main():
 
     upcoming = build_upcoming(records)
     alerts = [e for e in upcoming if e["days"] is not None and e["days"] <= 30]
+    expiry_alerts = build_expiry_alerts(records)
 
     render_editor(records)
 
-    t1, t2, t3, t4, t5 = st.tabs(["Dashboard", "Databáze", "Faktury", "Kalendář", "Upozornění"])
+    t1, t2, t3, t4, t5, t6, t7 = st.tabs(
+        ["Dashboard", "Databáze", "Faktury", "Kalendář", "Upozornění", "Historie plateb", "Audit log"]
+    )
     with t1:
-        render_dashboard(records, alerts)
+        render_dashboard(records, alerts, expiry_alerts)
     with t2:
         render_database(records)
     with t3:
@@ -908,7 +1470,11 @@ def main():
     with t4:
         render_kalendar(upcoming)
     with t5:
-        render_alerts(upcoming)
+        render_alerts(upcoming, expiry_alerts)
+    with t6:
+        render_payment_history(records)
+    with t7:
+        render_audit_log(records)
 
 
 if __name__ == "__main__":
